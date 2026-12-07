@@ -1,22 +1,31 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_font.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
   final int numOfLikes;
   final bool hasImage;
+  final String imageSource;
+  final bool isNetworkImage;
+  final String profileImageSource;
+  final bool isProfileImageNetwork;
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
     this.numOfLikes = 0,
     this.hasImage = false,
     required this.date,
+    this.imageSource = 'assets/images/owl.jpg',
+    this.isNetworkImage = false,
+    this.profileImageSource = 'assets/images/garcera_profile.jpg',
+    this.isProfileImageNetwork = false,
   });
 
   @override
@@ -33,7 +42,42 @@ class NewsFeedCard extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 20.r,
-                  backgroundImage: const AssetImage('assets/images/owl.jpg'),
+                  backgroundColor: Colors.grey[200],
+                  child: ClipOval(
+                    child: profileImageSource.isEmpty
+                        ? Icon(
+                            Icons.person,
+                            size: 30.sp,
+                            color: Colors.black,
+                          )
+                        : isProfileImageNetwork
+                            ? Image.network(
+                                profileImageSource,
+                                width: 40.r,
+                                height: 40.r,
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) {
+                                  return Icon(
+                                    Icons.person,
+                                    size: 30.sp,
+                                    color: Colors.black,
+                                  );
+                                },
+                              )
+                            : Image.asset(
+                                profileImageSource,
+                                width: 40.r,
+                                height: 40.r,
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) {
+                                  return Icon(
+                                    Icons.person,
+                                    size: 30.sp,
+                                    color: Colors.black,
+                                  );
+                                },
+                              ),
+                  ),
                 ),
                 SizedBox(width: 10.w),
                 Expanded(
@@ -67,24 +111,44 @@ class NewsFeedCard extends StatelessWidget {
             SizedBox(height: 10.h),
 
             // POST CONTENT
-            CustomFont(text: postContent, fontSize: 12.sp, color: Colors.black),
+            CustomFont(
+              text: postContent,
+              fontSize: 12.sp,
+              color: Colors.black,
+            ),
 
             SizedBox(height: 10.h),
 
-            // ENHANCEMENT 1: DISPLAY NEWSFEED IMAGE
+            // DISPLAY ASSET OR NETWORK POST IMAGE
             if (hasImage)
               SizedBox(
                 width: double.infinity,
                 height: 250.h,
-                child: Image.asset(
-                  'assets/images/owl.jpg',
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return const Center(child: Text('Image not found'));
-                  },
-                ),
+                child: imageSource.isEmpty
+                    ? const Center(
+                        child: Icon(Icons.image_not_supported, size: 40),
+                      )
+                    : isNetworkImage
+                        ? Image.network(
+                            imageSource,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) {
+                              return const Center(
+                                child: Icon(Icons.image_not_supported, size: 40),
+                              );
+                            },
+                          )
+                        : Image.asset(
+                            imageSource,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) {
+                              return const Center(
+                                child: Icon(Icons.image_not_supported, size: 40),
+                              );
+                            },
+                          ),
               ),
+
             SizedBox(height: 5.h),
 
             // LIKE, COMMENT AND SHARE BUTTONS
@@ -102,7 +166,6 @@ class NewsFeedCard extends StatelessWidget {
                     color: FB_DARK_PRIMARY,
                   ),
                 ),
-
                 TextButton.icon(
                   onPressed: () {
                     debugPrint('Comment pressed');
@@ -114,7 +177,6 @@ class NewsFeedCard extends StatelessWidget {
                     color: FB_DARK_PRIMARY,
                   ),
                 ),
-
                 TextButton.icon(
                   onPressed: () {
                     debugPrint('Share pressed');
@@ -134,7 +196,9 @@ class NewsFeedCard extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 16.r,
-                  backgroundImage: const AssetImage('assets/images/NUCCITLogo_Black.'),
+                  backgroundImage: const AssetImage(
+                    'assets/images/NUCCITLogo_Black.png',
+                  ),
                 ),
                 SizedBox(width: 10.w),
                 Expanded(

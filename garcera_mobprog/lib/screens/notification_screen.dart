@@ -1,22 +1,27 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart';
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
 
-  static final List<Map<String, String>> notifications = [
+  static final List<Map<String, dynamic>> notifications = [
     {
       'name': 'Cyrus Robles',
       'post': 'Liked your post',
       'description': 'Cyrus liked your recent photo.',
       'date': 'November 27, 2026',
+      'imageSource': 'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg',
+      'isNetworkImage': true,
     },
     {
       'name': 'Roben Juanatas',
       'post': 'Commented on your post',
       'description': 'Nice picture!',
       'date': 'November 26, 2026',
+      'imageSource': 'https://i.pravatar.cc/150?img=12',
+      'isNetworkImage': true,
     },
     {
       'name': 'Angela Santos',
@@ -139,11 +144,13 @@ class NotificationScreen extends StatelessWidget {
         itemBuilder: (context, index) {
           final item = notifications[index];
 
-          return notif.Notification(
+          return CustomInfo(
             name: item['name']!,
             post: item['post']!,
             description: item['description']!,
             date: item['date']!,
+            imageSource: item['imageSource'] ?? '',
+            isNetworkImage: item['isNetworkImage'] ?? false,
           );
         },
       ),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
@@ -8,14 +8,14 @@ class NewsFeedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView(
       children: const [
-        NewsFeedCard(
+        PostCard(
           userName: 'Roselle Garcera',
           postContent: 'Kamusta',
           numOfLikes: 100,
           date: 'October 11',
         ),
        
-        NewsFeedCard(
+        PostCard(
           userName: 'Roben Juanatas',
           postContent:
               'Kicking off the holiday season with JCpEP-NCR!',
@@ -24,14 +24,14 @@ class NewsFeedScreen extends StatelessWidget {
           date: 'December 2',
         ),
       
-      NewsFeedCard(
+      PostCard(
           userName: 'Kholoe Balallo',
           postContent: 'Enjoying my day!',
           numOfLikes: 150,
           date: 'November 20',
         ),
       
-      NewsFeedCard(
+      PostCard(
           userName: 'Karel Santos',
           postContent: 'Keep moving forward.',
           numOfLikes: 250,
@@ -39,21 +39,21 @@ class NewsFeedScreen extends StatelessWidget {
           date: 'November 19',
         ),
 
-      NewsFeedCard(
+      PostCard(
           userName: 'Cyrus Robles',
           postContent: 'Life is beautiful.',
           numOfLikes: 300,
           date: 'November 18',
         ),
 
-      NewsFeedCard(
+      PostCard(
           userName: 'Angela Sapno',
           postContent: 'Have a wonderful day!',
           numOfLikes: 180,
           date: 'November 18',
         ),
 
-      NewsFeedCard(
+      PostCard(
           userName: 'Anne Umali',
           postContent: 'Embrace the journey.',
           numOfLikes: 220,
@@ -61,21 +61,21 @@ class NewsFeedScreen extends StatelessWidget {
           date: 'November 17',
         ),
 
-      NewsFeedCard(
+      PostCard(
           userName: 'John Reyes',
           postContent: 'Stay positive!',
           numOfLikes: 120,
           date: 'November 16',
         ),
 
-      NewsFeedCard(
+      PostCard(
           userName: 'Sofia Garcia',
           postContent: 'Believe in yourself.',
           numOfLikes: 190,
           date: 'November 15',
         ),
 
-      NewsFeedCard(
+      PostCard(
           userName: 'Mark Lopez',
           postContent: 'Chasing dreams.',
           numOfLikes: 210,
@@ -83,7 +83,7 @@ class NewsFeedScreen extends StatelessWidget {
           date: 'November 14',
         ),
 
-      NewsFeedCard(
+      PostCard(
           userName: 'Ella Flores',
           postContent: 'Another day, another blessing.',
           numOfLikes: 350,

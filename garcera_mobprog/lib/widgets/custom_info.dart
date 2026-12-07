@@ -1,18 +1,23 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class Notification extends StatelessWidget {
+class CustomInfo extends StatelessWidget {
   final String name;
   final String post;
   final String description;
   final String date;
+  final String imageSource;
+  final bool isNetworkImage;
 
-  const Notification({
+  const CustomInfo({
     super.key,
     required this.name,
     required this.post,
     required this.description,
     required this.date,
+    this.imageSource = '',
+    this.isNetworkImage = false,
   });
 
   @override
@@ -22,7 +27,37 @@ class Notification extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.person, size: 50.sp, color: Colors.blueGrey),
+          CircleAvatar(
+            radius: 25.r,
+            backgroundColor: Colors.grey[200],
+            child: imageSource.isEmpty
+                ? Icon(
+                    Icons.person,
+                    size: 30.sp,
+                    color: Colors.blueGrey,
+                  )
+                : ClipOval(
+                    child: isNetworkImage
+                        ? Image.network(
+                            imageSource,
+                            width: 50.r,
+                            height: 50.r,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Icon(Icons.person, size: 30.sp);
+                            },
+                          )
+                        : Image.asset(
+                            imageSource,
+                            width: 50.r,
+                            height: 50.r,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Icon(Icons.person, size: 30.sp);
+                            },
+                          ),
+                  ),
+          ),
           SizedBox(width: 10.w),
           Expanded(
             child: Column(
