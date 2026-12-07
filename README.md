@@ -18,3 +18,11 @@ In this activity, I enhanced my Flutter social media application by adding 10 po
 I implemented the five enhancements by adding a dynamic AppBar title, additional navigation icons, changing the application name to Garcera Social, and updating the color palette.
 
 One challenge I encountered was connecting the notification screen to the bottom navigation. I solved it by adding the notification screen to the PageView. Overall, this activity helped me improve my understanding of Flutter widgets, navigation, and reusable components.
+
+### Laboratory 3A: Discussion
+
+In this activity, I was able to enhance my Garcera Social application by applying the required Flutter widgets and customizing its features. I changed the profile name and added support for asset and network images, including a fallback when the image source is empty. I also customized the follower and following counts to 25 each.
+
+I reused the PostCard widget to display posts on both the newsfeed and profile screens. I also created an About tab containing personal information and used GridView.count to organize photos into a grid layout.
+
+Through this activity, I learned how to reuse widgets, display different types of images, and organize information using Flutter layout widgets. I also gained a better understanding of how to customize an application's interface while keeping its design consistent.
