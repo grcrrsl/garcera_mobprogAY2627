@@ -144,7 +144,7 @@ class NotificationScreen extends StatelessWidget {
         itemBuilder: (context, index) {
           final item = notifications[index];
 
-          return CustomInfo(
+          return CustomInformation(
             name: item['name']!,
             post: item['post']!,
             description: item['description']!,

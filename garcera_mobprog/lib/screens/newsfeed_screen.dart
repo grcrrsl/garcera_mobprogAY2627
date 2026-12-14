@@ -14,24 +14,25 @@ class NewsFeedScreen extends StatelessWidget {
           numOfLikes: 100,
           date: 'October 11',
         ),
-       
+
         PostCard(
           userName: 'Roben Juanatas',
-          postContent:
-              'Kicking off the holiday season with JCpEP-NCR!',
+          postContent: 'Kicking off the holiday season with JCpEP-NCR!',
           numOfLikes: 200,
           hasImage: true,
           date: 'December 2',
+          imageSource: 'assets/images/owl.jpg',
+          isNetworkImage: false,
         ),
-      
-      PostCard(
+
+        PostCard(
           userName: 'Kholoe Balallo',
           postContent: 'Enjoying my day!',
           numOfLikes: 150,
           date: 'November 20',
         ),
-      
-      PostCard(
+
+        PostCard(
           userName: 'Karel Santos',
           postContent: 'Keep moving forward.',
           numOfLikes: 250,
@@ -39,21 +40,21 @@ class NewsFeedScreen extends StatelessWidget {
           date: 'November 19',
         ),
 
-      PostCard(
+        PostCard(
           userName: 'Cyrus Robles',
           postContent: 'Life is beautiful.',
           numOfLikes: 300,
           date: 'November 18',
         ),
 
-      PostCard(
+        PostCard(
           userName: 'Angela Sapno',
           postContent: 'Have a wonderful day!',
           numOfLikes: 180,
           date: 'November 18',
         ),
 
-      PostCard(
+        PostCard(
           userName: 'Anne Umali',
           postContent: 'Embrace the journey.',
           numOfLikes: 220,
@@ -61,21 +62,21 @@ class NewsFeedScreen extends StatelessWidget {
           date: 'November 17',
         ),
 
-      PostCard(
+        PostCard(
           userName: 'John Reyes',
           postContent: 'Stay positive!',
           numOfLikes: 120,
           date: 'November 16',
         ),
 
-      PostCard(
+        PostCard(
           userName: 'Sofia Garcia',
           postContent: 'Believe in yourself.',
           numOfLikes: 190,
           date: 'November 15',
         ),
 
-      PostCard(
+        PostCard(
           userName: 'Mark Lopez',
           postContent: 'Chasing dreams.',
           numOfLikes: 210,
@@ -83,14 +84,13 @@ class NewsFeedScreen extends StatelessWidget {
           date: 'November 14',
         ),
 
-      PostCard(
+        PostCard(
           userName: 'Ella Flores',
           postContent: 'Another day, another blessing.',
           numOfLikes: 350,
           hasImage: true,
           date: 'November 13',
         ),
-
       ],
     );
   }
